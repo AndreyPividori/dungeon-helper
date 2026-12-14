@@ -30,9 +30,10 @@ jobs:
         run: |
           V=$(node -p "require('./package.json').version")
           echo "version=$V" >> "$GITHUB_OUTPUT"
-          if gh release view "v$V" > /dev/null 2>&1; then
+          # a release counts as done once it holds latest.yml (what installed apps read)
+          if gh release view "v$V" --json assets --jq '.assets[].name' 2> /dev/null | grep -qx latest.yml; then
             echo "exists=true" >> "$GITHUB_OUTPUT"
-            echo "Release v$V already exists: nothing to build."
+            echo "Release v$V already published: nothing to build."
           else
             echo "exists=false" >> "$GITHUB_OUTPUT"
             echo "Building v$V."
@@ -51,7 +52,20 @@ jobs:
       - run: npm ci
       - name: Content manifest is up to date
         run: node tools/content-manifest.js --check
-      - name: Build and publish the installer
-        run: npx electron-builder --win nsis --x64 --publish always
+      - name: Build the installer
+        run: npx electron-builder --win nsis --x64 --publish never
+      - name: Publish the release
+        shell: bash
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+          V: ${{ needs.check.outputs.version }}
+        run: |
+          FILES="dist/DungeonHelper-Setup-$V.exe dist/DungeonHelper-Setup-$V.exe.blockmap dist/latest.yml"
+          ls -la $FILES
+          if gh release view "v$V" > /dev/null 2>&1; then
+            gh release upload "v$V" $FILES --clobber
+            gh release edit "v$V" --draft=false --latest
+          else
+            gh release create "v$V" $FILES --target "$GITHUB_SHA" --title "Dungeon Helper $V" --latest \
+              --notes "Télécharge **DungeonHelper-Setup-$V.exe** ci-dessous et lance-le. Les apps déjà installées se mettent à jour toutes seules."
+          fi
