@@ -1,17 +1,46 @@
 name: Release
 
-# Push a tag vX.Y.Z (same as "version" in package.json) to build the Windows
-# installer and publish it. Installed apps pick it up and update themselves.
+# Raise "version" in package.json and push to main: if no release exists yet for
+# that version, GitHub builds the Windows installer and publishes it as vX.Y.Z.
+# Installed apps then update themselves.
 on:
   push:
-    tags: ['v*']
+    branches: [main]
+    paths: ['package.json', 'src/**', 'build/**', '.github/workflows/release.yml']
   workflow_dispatch:
 
 permissions:
   contents: write
 
+concurrency:
+  group: release
+  cancel-in-progress: false
+
 jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+      exists: ${{ steps.v.outputs.exists }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: v
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V=$(node -p "require('./package.json').version")
+          echo "version=$V" >> "$GITHUB_OUTPUT"
+          if gh release view "v$V" > /dev/null 2>&1; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+            echo "Release v$V already exists: nothing to build."
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+            echo "Building v$V."
+          fi
+
   windows:
+    needs: check
+    if: needs.check.outputs.exists == 'false'
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
@@ -20,9 +49,6 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - name: Tag matches package.json
-        if: startsWith(github.ref, 'refs/tags/')
-        run: node -e "const v='v'+require('./package.json').version; if (v !== process.env.GITHUB_REF_NAME) { console.error('Tag ' + process.env.GITHUB_REF_NAME + ' does not match package.json ' + v); process.exit(1); }"
       - name: Content manifest is up to date
         run: node tools/content-manifest.js --check
       - name: Build and publish the installer

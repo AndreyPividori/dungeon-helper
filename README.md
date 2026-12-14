@@ -34,11 +34,7 @@ Pour désinstaller : Paramètres Windows > Applications > Dungeon Helper > Dési
   3. Pousser sur `main`.
 
   Les apps installées le récupèrent au lancement suivant, avec quelques minutes de cache GitHub. Si le contenu a besoin d'une version plus récente de l'app, mettre à jour `minApp` dans `builtin.json`.
-- **Nouvelle version de l'app** :
-  1. Changer `version` dans `package.json` et pousser.
-  2. Créer le tag correspondant : `git tag v2.3.0 && git push --tags`.
-
-  GitHub Actions construit l'installateur sous Windows et publie la release. Les apps se mettent à jour toutes seules.
+- **Nouvelle version de l'app** : augmenter `version` dans `package.json` et pousser sur `main`. Si aucune release n'existe encore pour cette version, GitHub Actions construit l'installateur sous Windows et publie la release `vX.Y.Z`. Les apps se mettent à jour toutes seules.
 - **Animations** : elles sont générées par les scripts de `tools/gifs/` (Python, cairo, ffmpeg à 20 i/s), puis ralenties de 25 % avec `python3 tools/gif_retime.py 1.3333 src/media/*.gif`.
 - **Développement** : `npm install` puis `npm start`.
 
