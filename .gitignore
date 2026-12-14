@@ -1,0 +1,7 @@
+node_modules/
+dist/
+*.log
+tools/gifs/frames*/
+tools/gifs/fr_*/
+tools/gifs/*.gif
+__pycache__/

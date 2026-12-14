@@ -1,0 +1,65 @@
+{
+  "name": "dungeon-helper",
+  "productName": "Dungeon Helper",
+  "version": "2.2.0",
+  "description": "Aion 2 : les mécaniques des donjons, boss par boss, avec les GIF. Pense-bête au-dessus du jeu.",
+  "homepage": "https://github.com/AndreyPividori/dungeon-helper",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/AndreyPividori/dungeon-helper.git"
+  },
+  "main": "src/main.js",
+  "author": "Riu - Unholy",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "content": "node tools/content-manifest.js",
+    "dist": "electron-builder --win nsis --x64 --publish never",
+    "release": "electron-builder --win nsis --x64 --publish always"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11"
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "fr.riu.dungeonhelper",
+    "productName": "Dungeon Helper",
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "runAfterFinish": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Dungeon Helper",
+      "artifactName": "DungeonHelper-Setup-${version}.${ext}",
+      "deleteAppDataOnUninstall": false
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "AndreyPividori",
+        "repo": "dungeon-helper",
+        "releaseType": "release"
+      }
+    ]
+  }
+}

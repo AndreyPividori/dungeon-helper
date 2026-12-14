@@ -1,0 +1,21 @@
+name: Content check
+
+# Every push to main is what installed apps download as their content:
+# make sure the GIF fingerprints in builtin.json match the files.
+on:
+  push:
+    branches: [main]
+    paths: ['src/data/**', 'src/media/**', 'tools/content-manifest.js']
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tools/content-manifest.js --check
+      - name: builtin.json is valid JSON with dungeons
+        run: node -e "const d=require('./src/data/builtin.json'); if (!Array.isArray(d.dungeons) || typeof d.version !== 'number') process.exit(1); console.log(d.dungeons.map(x => x.name).join(', '))"

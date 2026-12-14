@@ -1,0 +1,194 @@
+{
+  "version": 3,
+  "minApp": "2.2.0",
+  "dungeons": [
+    {
+      "id": "berceau-nihility",
+      "builtin": true,
+      "name": "Berceau de Nihility",
+      "kind": "donjon",
+      "subtitle": "Saison 2",
+      "opens": "2026-12-16",
+      "cpNormal": "180K",
+      "cpHard": "220K",
+      "hardRules": [
+        "**Enrage à 240 s** : il faut sortir le DPS",
+        "**Résurrections limitées** : chaque mort pèse lourd"
+      ],
+      "notes": "Depuis le 16/12, c'est le CP qui compte pour l'accès, plus l'item level. Normal et Hard ouverts dès le premier jour.",
+      "bosses": [
+        {
+          "id": "bakarma",
+          "name": "Bakarma",
+          "icon": "🗡️",
+          "tip": "Regardez dans quel sens tournent ses épées et tournez autour de lui dans le même sens.",
+          "mechanics": [
+            {
+              "id": "bakarma-cones",
+              "title": "Épées tournantes (4 cônes)",
+              "summary": "Tourner autour de lui dans le sens des épées, de cône vert en cône vert (×4)",
+              "severity": "critique",
+              "hm": false,
+              "when": "",
+              "steps": [
+                "Regardez dans quel sens tournent ses épées",
+                "4 cônes verts (safe) s'allument l'un après l'autre, collés, dans ce sens-là, sur une moitié de la salle",
+                "~1 s pour rentrer dans le cône, puis tout ce qui est dehors explose",
+                "4 fois de suite : on tourne autour de lui dans le **même sens que les épées**",
+                "L'autre moitié de la salle n'est **jamais safe**"
+              ],
+              "media": "Bakarma-epees-tournantes.gif"
+            },
+            {
+              "id": "bakarma-teleport",
+              "title": "Téléportation après les cônes",
+              "summary": "Il se téléporte au bord : tous au **corps à corps** dans la zone safe",
+              "severity": "critique",
+              "hm": true,
+              "when": "",
+              "steps": [
+                "Bakarma se téléporte au bord de la salle",
+                "Tout le monde au **CORPS À CORPS** dans la zone safe",
+                "Pas dedans = **one-shot**"
+              ],
+              "media": "Bakarma-epees-tournantes.gif",
+              "mediaFrom": 0.6745
+            },
+            {
+              "id": "bakarma-cercle",
+              "title": "Cercle sur un joueur",
+              "summary": "Sortir du cercle rouge, puis **rentrer dedans** dès qu'il a explosé",
+              "severity": "critique",
+              "hm": true,
+              "when": "",
+              "steps": [
+                "Un joueur est ciblé et immobilisé : gros cercle rouge sur lui",
+                "Étape 1 : tout le monde **SORT** du cercle → il explose",
+                "Étape 2 : le cercle devient safe → tout le monde **RENTRE**",
+                "Le reste de l'arène explose = **one-shot** pour ceux restés dehors"
+              ],
+              "media": "Bakarma-cercle.gif"
+            }
+          ]
+        },
+        {
+          "id": "veltiras",
+          "name": "Veltiras",
+          "icon": "🌌",
+          "tip": "Les 4 marqués vont dans le cercle de leur couleur, les orbes se détruisent avec les zones qui se remplissent.",
+          "mechanics": [
+            {
+              "id": "veltiras-supernova",
+              "title": "Supernova Explosion (couleurs)",
+              "summary": "Les 4 marqués vont dans le cercle de **leur couleur**",
+              "severity": "critique",
+              "hm": false,
+              "when": "",
+              "steps": [
+                "4 joueurs marqués : rouge, jaune, bleu, vert",
+                "Chacun va dans le cercle de **SA couleur**",
+                "Pas dans son cercle = **one-shot**"
+              ],
+              "media": "Veltiras-supernova-explosion.gif"
+            },
+            {
+              "id": "veltiras-nebula",
+              "title": "Nebula Collapse (orbes)",
+              "summary": "Amener sa zone **sous un orbe**, sortir à 80 %",
+              "severity": "critique",
+              "hm": false,
+              "when": "",
+              "steps": [
+                "3 orbes apparaissent, 3 joueurs ont une zone qui se remplit et les suit",
+                "Chacun amène sa zone **SOUS un orbe**",
+                "À 80 % la zone se fige : on sort tout de suite",
+                "À 100 % elle explose et détruit l'orbe qui est dedans",
+                "Objectif : les **3 orbes détruits**"
+              ],
+              "media": "Veltiras-nebula-collapse.gif"
+            },
+            {
+              "id": "veltiras-meteores",
+              "title": "Météores",
+              "summary": "Sortir des impacts au sol (pas le cercle jaune de la Supernova)",
+              "severity": "commune",
+              "hm": false,
+              "when": "pendant la Supernova",
+              "steps": [
+                "Les impacts s'affichent au sol : on n'y reste pas",
+                "Ne pas confondre avec le cercle jaune de la Supernova"
+              ],
+              "media": ""
+            }
+          ]
+        },
+        {
+          "id": "valkan",
+          "name": "Valkan",
+          "icon": "🔥",
+          "tip": "À 66 % : la cible de l'œil utilise un cristal de la couleur de l'aura. À 33 % : au corps à corps avant les orbes.",
+          "mechanics": [
+            {
+              "id": "valkan-cristaux",
+              "title": "Cristaux (3 charges d'affilée)",
+              "summary": "La cible de l'œil se cache **derrière** un cristal de la couleur de l'aura, ou esquive devant (×3)",
+              "severity": "critique",
+              "hm": false,
+              "when": "~66 %",
+              "steps": [
+                "Valkan se téléporte au bout de la salle, des cristaux **ROUGES** et **BLEUS** apparaissent au hasard",
+                "Aura rouge ou bleue sur Valkan + **ŒIL ROUGE** sur un joueur = la cible",
+                "~2 s plus tard, Valkan **FONCE** sur la cible",
+                "La cible utilise un cristal de **LA COULEUR DE L'AURA** :",
+                "· cachée **DERRIÈRE** → Valkan s'arrête dans le cristal",
+                "· ou **DEVANT** → esquive au dernier moment, Valkan finit dans le cristal",
+                "La charge suivante part de là où Valkan s'est arrêté",
+                "Les 3 cristaux doivent être brisés dans l'ordre des auras",
+                "Cristal oublié ou mauvaise couleur = **WIPE**",
+                "Les autres : hors de la ligne de charge"
+              ],
+              "media": "Valkan-cristaux.gif"
+            },
+            {
+              "id": "valkan-orbes",
+              "title": "Orbes tournants",
+              "summary": "**Corps à corps avant** les orbes, rester entre le boss et les orbes",
+              "severity": "critique",
+              "hm": false,
+              "when": "~33 %",
+              "steps": [
+                "Tout le monde au **CORPS À CORPS** **AVANT** que les orbes apparaissent",
+                "2 orbes tournent autour de lui, à 2 distances, en sens opposés (un horaire, un anti-horaire)",
+                "Safe = **entre le boss et les orbes**",
+                "Dehors = **mort**",
+                "Dans un orbe = très gros dégâts"
+              ],
+              "media": "Valkan-orbes.gif"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nid-dramata",
+      "builtin": true,
+      "name": "Nid de Dramata mourant",
+      "kind": "donjon",
+      "subtitle": "Saison 2",
+      "opens": "2026-12-23",
+      "cpNormal": "180K",
+      "cpHard": "220K",
+      "hardRules": [],
+      "notes": "",
+      "bosses": []
+    }
+  ],
+  "files": {
+    "Bakarma-cercle.gif": "5ac11452108da212d58616ca5c604bce354a642d783872b9c14870af13a17170",
+    "Bakarma-epees-tournantes.gif": "e413b41c2e3c39b34db131080fb52ce98fc2b49b66cb5d5c66b9c11201dd7055",
+    "Valkan-cristaux.gif": "39f98ec1584af722c7ed4812dab37fb0b76b137200e3a6bb2e4fc796a4c7d09f",
+    "Valkan-orbes.gif": "394d3483191340534bfb614306767bfcda382271665ddd2ded4b932c27f06803",
+    "Veltiras-nebula-collapse.gif": "337511d51ded6cf36a3cd44f05ce98e5bce807d6205ca6500cd59f9bf5ec5f60",
+    "Veltiras-supernova-explosion.gif": "bcfe651a870c1f7546bd7a6016283bd7067be9086640435306024c633696cf5e"
+  }
+}
